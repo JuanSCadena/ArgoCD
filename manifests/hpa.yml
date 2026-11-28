@@ -1,0 +1,26 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: webapp-hpa
+  namespace: webapp
+  labels:
+    app: webapp
+spec:
+  # Deployment que este HPA va a escalar
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: webapp
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50   # 50 % del CPU solicitado (requests.cpu)
+  behavior:
+    scaleDown:
+      # Espera 60 s antes de reducir réplicas, para que la demo no tarde mucho
+      stabilizationWindowSeconds: 60
