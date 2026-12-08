@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: webapp
-          image: nginx:1.28-alpine
+          image: nginx:1.30.8-alpine
           ports:
             - name: http
               containerPort: 80
